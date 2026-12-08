@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark">
+<title>STAXSS — 折腾记录</title>
+<meta name="description" content="车辆管理、自动化脚本、硬件与系统折腾的个人主页。没有框架，没有构建，只有 HTML / CSS / JS。">
+<meta property="og:title" content="STAXSS — 折腾记录">
+<meta property="og:description" content="把重复的事交给代码，剩下的时间拿去拆机箱。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M20 40c4 4 20 4 24-1 3-4-3-6-10-8-6-2-9-4-8-8 1-5 8-7 15-6' stroke='%2335e0ff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="booting">
+
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<div class="boot" id="boot">
+  <div class="boot-box">
+    <pre id="bootLog" aria-live="polite"></pre>
+    <button type="button" class="boot-skip" id="bootSkip">跳过 →</button>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="回到顶部">
+    <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#0b1220" stroke="rgba(53,224,255,.35)"/>
+      <path d="M20 40c4 4 20 4 24-1 3-4-3-6-10-8-6-2-9-4-8-8 1-5 8-7 15-6" stroke="#35e0ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span>STAXSS</span>
+  </a>
+  <nav class="nav-links" aria-label="主导航">
+    <a href="#about"><b>01</b>关于</a>
+    <a href="#work"><b>02</b>项目</a>
+    <a href="#skills"><b>03</b>技能</a>
+    <a href="#path"><b>04</b>时间线</a>
+  </nav>
+  <div class="nav-right">
+    <span class="status" title="站点状态"><i></i>ONLINE</span>
+    <span class="clock" id="clock">--:--:--</span>
+    <button type="button" class="kbd" id="paletteBtn" aria-label="打开命令面板">⌘K</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow">// 个人站点 · 2026</p>
+      <h1 class="glitch" data-text="STAXSS">STAXSS</h1>
+      <p class="role"><span id="roleText">硬件折腾者</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">把重复的事交给代码，剩下的时间拿去拆机箱。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">看项目 <span aria-hidden="true">↘</span></a>
+        <button type="button" class="btn btn-ghost" id="focusTerm">打开终端</button>
+      </div>
+      <ul class="hero-stats">
+        <li><b>06</b><span>个在做的东西</span></li>
+        <li><b>00</b><span>个前端框架</span></li>
+        <li><b>∞</b><span>次重装系统</span></li>
+      </ul>
+    </div>
+
+    <div class="terminal" id="terminal">
+      <div class="term-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="term-title">staxss@local — zsh</span>
+        <button type="button" class="term-clear" id="termClear" aria-label="清空终端">clear</button>
+      </div>
+      <div class="term-body" id="termBody"></div>
+      <form class="term-form" id="termForm" autocomplete="off">
+        <label class="term-prompt" for="termCmd">staxss@local:~$</label>
+        <input id="termCmd" name="cmd" spellcheck="false" aria-label="输入命令，回车执行" placeholder="help">
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <header class="sec-head">
+      <span class="idx">01</span>
+      <h2>关于</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>白天我管一批车——油费、保险、维保、ETC、排班、报表，一件件都有人催；晚上我拆机箱、调 EFI、写脚本，把白天那些重复的动作一个个自动化掉。</p>
+        <p>所以这里没什么宏大叙事。只有一堆被解决掉的小麻烦：一个能一键签到的脚本、一张会自己算数的表、一台第 30 次重启后才点亮的黑苹果。</p>
+        <p class="sign">— 喜欢“能用”多过“好看”，但这个站例外。</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card">
+          <h3>现在在做</h3>
+          <p>把派车登记搬进浏览器：司机填单、月度汇总、加班工时自动核算。</p>
+        </article>
+        <article class="bento-card">
+          <h3>常用工具</h3>
+          <p>VS Code、PowerShell、Excel、Tampermonkey、OpenCore Configurator。</p>
+        </article>
+        <article class="bento-card">
+          <h3>最近在学</h3>
+          <p>前端工程化，和自己较劲：明明可以用框架，偏想先搞清楚原生怎么做。</p>
+        </article>
+        <article class="bento-card accent">
+          <h3>一句话</h3>
+          <p>「先让它跑起来，再让它好看。」</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <header class="sec-head">
+      <span class="idx">02</span>
+      <h2>项目</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="projects">
+
+      <article class="card">
+        <div class="card-top"><span class="num">01</span><span class="tag">JavaScript</span></div>
+        <h3>远景小助手 · 油猴脚本</h3>
+        <p>论坛增强脚本：一键签到、申请任务、领取奖励、自动回帖打卡。顺手修掉了原版写死坏域名导致按钮根本不出现的问题。</p>
+        <ul class="chips"><li>Tampermonkey</li><li>页面结构逆向</li><li>无依赖</li></ul>
+        <span class="state live">在用</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">02</span><span class="tag">Python / Excel</span></div>
+        <h3>车队台账与预算模型</h3>
+        <p>47 台车的油费、保险、维保、ETC 预算；按公司、部门、车型三层拆分，跨表联动，月度费用聚类统计，一处改数全表跟着动。</p>
+        <ul class="chips"><li>数据清洗</li><li>交叉校验</li><li>报表自动化</li></ul>
+        <span class="state live">在用</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">03</span><span class="tag">OpenCore</span></div>
+        <h3>黑苹果 EFI 调校</h3>
+        <p>Z690 / Z790 平台上把 macOS 点亮：USB 端口映射、无线网卡驱动、电源管理、显卡输出。踩过的坑都记成了笔记。</p>
+        <ul class="chips"><li>ACPI</li><li>驱动适配</li><li>DSDT</li></ul>
+        <span class="state live">在折腾</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">04</span><span class="tag">静态站 / 批处理</span></div>
+        <h3>本地资源索引站</h3>
+        <p>上千条资源的结构化索引，离线可用；封面按名称自动匹配，匹配不到就程序化生成海报，整站数据全由脚本产出。</p>
+        <ul class="chips"><li>批处理</li><li>图片合成</li><li>零后端</li></ul>
+        <span class="state">已完成</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">05</span><span class="tag">Windows</span></div>
+        <h3>桌面美化实验</h3>
+        <p>毛玻璃标题栏、macOS 风格 Dock、主题包替换。研究的问题只有一个：系统的边界到底能改到哪一步。</p>
+        <ul class="chips"><li>Windhawk</li><li>注册表</li><li>主题注入</li></ul>
+        <span class="state">玩票</span>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="num">06</span><span class="tag">进行中</span></div>
+        <h3>派车登记系统</h3>
+        <p>司机端一单一条：车牌、出车时间、公里数、用车人；月底自动汇总成表，算加班时长和加班费，规则写死在代码里。</p>
+        <ul class="chips"><li>表单</li><li>规则引擎</li><li>报表</li></ul>
+        <span class="state wip">开发中</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <header class="sec-head">
+      <span class="idx">03</span>
+      <h2>技能</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>JavaScript</span><span>Python</span><span>PowerShell</span><span>Excel 建模</span><span>Git</span><span>OpenCore</span><span>ACPI</span><span>Windhawk</span><span>正则</span><span>批量图像</span>
+        <span>JavaScript</span><span>Python</span><span>PowerShell</span><span>Excel 建模</span><span>Git</span><span>OpenCore</span><span>ACPI</span><span>Windhawk</span><span>正则</span><span>批量图像</span>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar"><span class="bar-name">硬件调试</span><i class="track"><i class="fill" data-value="88"></i></i><b>88</b></div>
+      <div class="bar"><span class="bar-name">JavaScript</span><i class="track"><i class="fill" data-value="85"></i></i><b>85</b></div>
+      <div class="bar"><span class="bar-name">Python</span><i class="track"><i class="fill" data-value="80"></i></i><b>80</b></div>
+      <div class="bar"><span class="bar-name">Excel / 数据</span><i class="track"><i class="fill" data-value="78"></i></i><b>78</b></div>
+      <div class="bar"><span class="bar-name">PowerShell</span><i class="track"><i class="fill" data-value="75"></i></i><b>75</b></div>
+      <div class="bar"><span class="bar-name">系统 / 驱动</span><i class="track"><i class="fill" data-value="70"></i></i><b>70</b></div>
+    </div>
+  </section>
+
+  <section class="section" id="path">
+    <header class="sec-head">
+      <span class="idx">04</span>
+      <h2>时间线</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <ol class="timeline">
+      <li>
+        <span class="year">2022</span>
+        <div><h3>第一台自己装的机器</h3><p>i5-12600KF 装进机箱那一刻，这个坑就爬不出来了。</p></div>
+      </li>
+      <li>
+        <span class="year">2023</span>
+        <div><h3>第一个油猴脚本</h3><p>起因很朴素：每天要点太多下鼠标。</p></div>
+      </li>
+      <li>
+        <span class="year">2024</span>
+        <div><h3>黑苹果第一次点亮</h3><p>两周，三十次重启，最后卡在网卡驱动上又花了一晚上。</p></div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div><h3>把车队搬进表格</h3><p>从手写台账到跨表联动，第一次觉得“自动化”这个词不虚。</p></div>
+      </li>
+      <li>
+        <span class="year">2026</span>
+        <div><h3>这个站点</h3><p>没有框架，没有构建，只有 HTML、CSS 和一点 JS。</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section contact" id="contact">
+    <p class="eyebrow">// 联系</p>
+    <h2>有事说事，<br>没事也可以聊两句。</h2>
+    <p class="contact-lede">脚本、黑苹果、表格、系统美化——只要不是让我帮你修打印机，都欢迎。</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="https://github.com/staxss2008" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://github.com/staxss2008?tab=repositories" target="_blank" rel="noopener">看全部仓库</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 STAXSS · 手写 HTML / CSS / JS，没有框架，没有构建</span>
+  <span class="foot-hint">试试 <b>↑↑↓↓←→←→BA</b></span>
+</footer>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="命令面板">
+    <input id="paletteInput" placeholder="输入区块名，回车跳转…" autocomplete="off" spellcheck="false" aria-label="搜索">
+    <ul id="paletteList"></ul>
+    <p class="palette-tip"><kbd>↑</kbd><kbd>↓</kbd> 选择 · <kbd>Enter</kbd> 确认 · <kbd>Esc</kbd> 关闭</p>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

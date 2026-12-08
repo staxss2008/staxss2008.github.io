@@ -1,0 +1,6 @@
+_build/
+_shots/
+_tmp_profile/
+Thumbs.db
+desktop.ini
+.DS_Store
