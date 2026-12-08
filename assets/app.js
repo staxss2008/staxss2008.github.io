@@ -249,7 +249,7 @@
     skills: () => [[
       '硬件调试 88 · JavaScript 85 · Python 80\nExcel/数据 78 · PowerShell 75 · 系统/驱动 70', 'hi']],
     projects: () => [[
-      '01 远景小助手（油猴脚本）\n02 车队台账与预算模型\n03 黑苹果 EFI 调校\n04 本地资源索引站\n05 桌面美化实验\n06 派车登记系统（开发中）', 'out']],
+      '01 远景小助手（油猴脚本）\n02 车队台账与预算模型\n03 黑苹果 EFI 调校\n04 本地资源索引站\n05 桌面美化实验\n06 派车登记系统（开发中）\n07 邮箱快捷登录扩展（上架审核中）', 'out']],
     contact: () => [['GitHub: github.com/staxss2008\n有问题直接开 issue，比发邮件快。', 'hi']],
     ls: () => [['about  work  skills  path  contact  assets/', 'out']],
     date: () => [[new Date().toLocaleString('zh-CN', { hour12: false }), 'out']],

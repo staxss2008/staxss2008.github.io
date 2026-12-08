@@ -247,6 +247,12 @@ main{position:relative;z-index:3}
 }
 .state.live{color:var(--mint);border-color:rgba(110,247,193,.5)}
 .state.wip{color:var(--warn);border-color:rgba(255,209,102,.5)}
+.card-link{
+  display:inline-block;margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--cyan);border-bottom:1px solid rgba(53,224,255,.32);padding-bottom:2px;
+  transition:color .25s,border-color .25s;
+}
+.card-link:hover{color:#fff;border-color:var(--cyan)}
 
 /* ---------- 技能 ---------- */
 .marquee{
