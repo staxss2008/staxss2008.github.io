@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "邮箱快捷登录（163/126）",
+  "version": "1.0.0",
+  "description": "点一下工具栏图标，自动打开 163/126/yeah 邮箱并填写账号密码登录。凭据只保存在本机，非网易官方产品。",
+  "minimum_chrome_version": "109",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://mail.163.com/*",
+    "https://mail.126.com/*",
+    "https://mail.yeah.net/*",
+    "https://dl.reg.163.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "邮箱快捷登录（163/126）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://dl.reg.163.com/*"],
+      "js": ["frame.js"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

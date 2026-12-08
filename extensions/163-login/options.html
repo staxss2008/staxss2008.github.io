@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>邮箱快捷登录 — 设置</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+    background: radial-gradient(1100px 560px at 50% -8%, #1b2740 0%, #0d1119 62%, #070a10 100%);
+    color: #dbe6f5; font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    width: 460px; padding: 28px 28px 22px; border-radius: 18px;
+    background: rgba(18, 24, 37, .88); border: 1px solid rgba(120, 170, 255, .18);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, .6); backdrop-filter: blur(14px);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .brand img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 6px 18px rgba(77, 141, 255, .35); }
+  h1 { margin: 0; font-size: 18px; font-weight: 650; color: #fff; letter-spacing: .3px; }
+  .sub { margin: 2px 0 0; font-size: 12.5px; color: #7f93ad; }
+  label { display: block; margin-bottom: 14px; font-size: 12.5px; color: #9fb2cc; }
+  label input[type=text], label input[type=password] {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font-size: 14px; color: #eaf2ff;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(120, 170, 255, .22);
+    border-radius: 9px; outline: none; transition: border-color .16s, background .16s;
+  }
+  label input:focus { border-color: #4d8dff; background: rgba(77, 141, 255, .08); }
+  .row { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 16px; font-size: 12.5px; color: #c3d3e8; cursor: pointer; }
+  .row input { accent-color: #4d8dff; width: 15px; height: 15px; margin: 2px 0 0; flex: 0 0 auto; }
+  .btns { display: flex; gap: 10px; margin-top: 4px; }
+  button {
+    flex: 1; padding: 10px 0; font-size: 13.5px; border: none; border-radius: 9px; cursor: pointer;
+    background: linear-gradient(180deg, #4d8dff, #3570e0); color: #fff; font-weight: 600;
+  }
+  button:hover { filter: brightness(1.08); }
+  button.ghost { background: rgba(255, 255, 255, .07); color: #a8bcd8; font-weight: 400; flex: 0 0 84px; }
+  .steps { margin: 18px 0 0; padding: 14px 0 0 0; border-top: 1px solid rgba(255, 255, 255, .07); list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 26px; margin-bottom: 7px; font-size: 12.5px; color: #9fb2cc; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(77, 141, 255, .16); border: 1px solid rgba(77, 141, 255, .4); color: #8fb6ff;
+    font-size: 11px; line-height: 17px; text-align: center;
+  }
+  .note { margin-top: 12px; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 11.5px; line-height: 1.7; color: #6c7f99; }
+  #status { min-height: 18px; margin-top: 10px; font-size: 12.5px; color: #3ddc84; }
+  #status.warn { color: #ffb84d; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="">
+      <div>
+        <h1>邮箱快捷登录</h1>
+        <p class="sub">填一次账号密码，之后点图标直接进收件箱</p>
+      </div>
+    </div>
+
+    <label>邮箱账号
+      <input id="email" type="text" placeholder="example@163.com" autocomplete="off" spellcheck="false">
+    </label>
+    <label>密码
+      <input id="pwd" type="password" placeholder="邮箱登录密码" autocomplete="new-password">
+    </label>
+    <label class="row"><input type="checkbox" id="keep"> 登录时顺带勾选「30 天内免登录」，之后通常连密码都不用再输</label>
+
+    <div class="btns">
+      <button id="save">保存</button>
+      <button id="test" class="ghost">立即登录</button>
+      <button id="clear" class="ghost">清空</button>
+    </div>
+    <div id="status"></div>
+
+    <ol class="steps">
+      <li>填好账号密码，点「保存」</li>
+      <li>把扩展图标固定到工具栏，平时点一下即可</li>
+      <li>扩展自动打开邮箱、填表、提交；遇到滑块或短信验证会提示你手动完成</li>
+    </ol>
+
+    <div class="note">
+      账号密码只存在这台电脑的浏览器扩展存储里（明文），不会上传、不会同步到其他设备，也不会发送给开发者。
+      公用电脑请用完点「清空」。
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
